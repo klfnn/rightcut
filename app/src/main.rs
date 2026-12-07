@@ -137,7 +137,7 @@ fn trim(input: &Path, start: f64, end: f64, accurate: bool, overwrite: bool) -> 
     }
     if overwrite {
         // original replaced only after the new file exists and is non-empty
-        std::fs::rename(&out, input).map_err(|e| format!("{}: {e}", tr("원본 교체 실패", "Could not replace the original")))?;
+        std::fs::rename(&out, input).map_err(|e| format!("{}: {e}", tr("원본 파일을 교체하지 못했습니다", "Could not replace the original")))?;
         return Ok(input.to_path_buf());
     }
     Ok(out)
@@ -247,12 +247,12 @@ fn msgbox(text: &str, ask: bool) -> bool {
 fn welcome() {
     let me = std::env::current_exe().map(|p| p.to_string_lossy().into_owned()).unwrap_or_default();
     let how = tr(
-        "영상 파일을 우클릭하고 '영상 자르기'를 선택하세요.\n(Windows 11에서는 '추가 옵션 표시' 안에 있습니다.)",
+        "영상 파일을 우클릭하고 '영상 자르기'를 선택하세요.\n(Windows 11에서는 이 항목이 '추가 옵션 표시' 안에 있습니다.)",
         "Right-click a video file and choose 'Trim video'.\n(On Windows 11 it is under 'Show more options'.)",
     );
     if registered_exe().is_some_and(|r| r.contains(&me)) {
         msgbox(how, false);
-    } else if msgbox(tr("영상 파일 우클릭 메뉴에 '영상 자르기'를 추가할까요?", "Add 'Trim video' to the right-click menu for video files?"), true) {
+    } else if msgbox(tr("영상 파일의 우클릭 메뉴에 '영상 자르기' 항목을 추가할까요?", "Add 'Trim video' to the right-click menu for video files?"), true) {
         match install() {
             Ok(_) => msgbox(how, false),
             Err(e) => msgbox(&e, false),
@@ -697,8 +697,8 @@ impl App {
         });
 
         section(ui, tr("내보내기", "Export"));
-        setting_row(ui, I_CROP, tr("정밀 자르기", "Precise cut"), tr("재인코딩해서 정확한 프레임에서 자름 (느림)", "Re-encode to cut on the exact frame (slower)"), &mut self.accurate);
-        setting_row(ui, I_SAVE, tr("원본 덮어쓰기", "Overwrite original"), tr("끄면 '이름_trim' 파일로 저장", "Off: save as 'name_trim'"), &mut self.overwrite);
+        setting_row(ui, I_CROP, tr("정밀 자르기", "Precise cut"), tr("다시 인코딩하여 정확한 프레임에서 자릅니다. 시간이 더 걸립니다.", "Re-encode to cut on the exact frame (slower)"), &mut self.accurate);
+        setting_row(ui, I_SAVE, tr("원본 덮어쓰기", "Overwrite original"), tr("끄면 '이름_trim' 파일로 따로 저장합니다.", "Off: save as 'name_trim'"), &mut self.overwrite);
 
         // bottom: status + buttons
         ui.with_layout(egui::Layout::bottom_up(egui::Align::Center), |ui| {

@@ -40,7 +40,7 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "ko"; MessagesFile: "compiler:Languages\Korean.isl"
 
 [Messages]
-ko.FinishedLabel=설치가 끝났습니다.%n%n영상 파일을 우클릭하고 '영상 자르기'를 선택하세요.%n(Windows 11에서는 '추가 옵션 표시' 안에 있습니다.)
+ko.FinishedLabel=설치가 끝났습니다.%n%n영상 파일을 우클릭하고 '영상 자르기'를 선택하세요.%n(Windows 11에서는 이 항목이 '추가 옵션 표시' 안에 있습니다.)
 en.FinishedLabel=Setup has finished.%n%nRight-click a video file and choose 'Trim video'.%n(On Windows 11 it is under 'Show more options'.)
 
 [InstallDelete]
