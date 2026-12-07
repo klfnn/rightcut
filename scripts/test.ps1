@@ -1,6 +1,6 @@
 ﻿# Trims a generated 10s clip 2->6s in fast and precise mode and asserts ~4s output.
 # Uses the FFmpeg next to the exe when present (release layout), else PATH.
-param($exe = "$(if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { "$PSScriptRoot\..\target" })\release\trimmer.exe")
+param($exe = "$(if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { "$PSScriptRoot\..\target" })\release\rightcut.exe")
 $ErrorActionPreference = 'Stop'
 $bin = Split-Path $exe
 $ffmpeg = if (Test-Path "$bin\ffmpeg.exe") { "$bin\ffmpeg.exe" } else { 'ffmpeg' }

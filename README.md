@@ -1,17 +1,17 @@
 <p align="center"><img src="assets/logo256.png" width="96" alt=""></p>
 
-<h1 align="center">Video Trimmer</h1>
+<h1 align="center">RightCut</h1>
 
 <p align="center">Trim a video straight from its right-click menu on Windows · <a href="README.ko.md">한국어</a></p>
 
-![Video Trimmer](docs/screenshot-en.png)
+![RightCut](docs/screenshot-en.png)
 
 ## Download
 
 Get it from the [**latest release**](../../releases/latest).
 
-- `VideoTrimmer-Setup-x.y.z-x64.exe`: installer. No admin rights needed.
-- `VideoTrimmer-x.y.z-portable-x64.zip`: unzip and run `trimmer.exe` once; it asks whether to add the right-click entry.
+- `RightCut-Setup-x.y.z-x64.exe`: installer. No admin rights needed.
+- `RightCut-x.y.z-portable-x64.zip`: unzip and run `rightcut.exe` once; it asks whether to add the right-click entry.
 
 FFmpeg is bundled, so there is nothing else to install. Requires Windows 10 1809 or later, x64.
 
@@ -30,19 +30,19 @@ FFmpeg is bundled, so there is nothing else to install. Requires Windows 10 1809
 | Precise cut off (default) | Stream copy, done in seconds. The start snaps to the nearest keyframe. |
 | Precise cut on | Re-encodes to cut on the exact frame. Slower. |
 
-The UI follows your Windows language settings (Korean or English). Set `TRIMMER_LANG=ko|en` to override.
+The UI follows your Windows language settings (Korean or English). Set `RIGHTCUT_LANG=ko|en` to override.
 
 Command line:
 
 ```powershell
-trimmer.exe --trim input.mp4 12.5 40 [--accurate]   # keep 12.5 s–40 s as input_trim.mp4
-trimmer.exe --install                               # add the right-click entry
-trimmer.exe --uninstall                             # remove it
+rightcut.exe --trim input.mp4 12.5 40 [--accurate]   # keep 12.5 s–40 s as input_trim.mp4
+rightcut.exe --install                               # add the right-click entry
+rightcut.exe --uninstall                             # remove it
 ```
 
 ## Uninstall
 
-Settings → Apps → Installed apps → **Video Trimmer** → Uninstall. For the portable version, run `trimmer.exe --uninstall` and delete the folder.
+Settings → Apps → Installed apps → **RightCut** → Uninstall. For the portable version, run `rightcut.exe --uninstall` and delete the folder.
 
 ## Build
 
@@ -52,7 +52,7 @@ Needs Rust (stable) 1.85+.
 cargo build --release --workspace
 ```
 
-- `app/`: `trimmer.exe` (egui UI, Fluent style, Mica backdrop)
+- `app/`: `rightcut.exe` (egui UI, Fluent style, Mica backdrop)
 - `menu/`: `IExplorerCommand` DLL for the Windows 11 top-level menu (not shipped until releases are signed)
 
 To build release packages you need [Inno Setup 6](https://jrsoftware.org/isinfo.php) and a `win64-lgpl-shared` zip from [FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds/releases):

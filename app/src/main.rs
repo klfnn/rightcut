@@ -22,10 +22,10 @@ fn key(ext: &str) -> String {
     format!(r"HKCU\Software\Classes\SystemFileAssociations\{ext}\shell\TrimVideo")
 }
 
-/// Korean when the user's preferred language is Korean, English otherwise. TRIMMER_LANG=ko|en overrides.
+/// Korean when the user's preferred language is Korean, English otherwise. RIGHTCUT_LANG=ko|en overrides.
 fn ko() -> bool {
     static KO: OnceLock<bool> = OnceLock::new();
-    *KO.get_or_init(|| match std::env::var("TRIMMER_LANG").as_deref() {
+    *KO.get_or_init(|| match std::env::var("RIGHTCUT_LANG").as_deref() {
         Ok("ko") => true,
         Ok("en") => false,
         _ => prefers_korean(),
@@ -51,7 +51,7 @@ fn cmd(exe: impl AsRef<OsStr>) -> Command {
     c
 }
 
-/// ffmpeg / ffprobe / ffplay: bundled next to trimmer.exe first, then PATH
+/// ffmpeg / ffprobe / ffplay: bundled next to rightcut.exe first, then PATH
 fn tool(name: &str) -> PathBuf {
     std::env::current_exe().ok()
         .and_then(|p| Some(p.parent()?.join(format!("{name}.exe"))))
@@ -239,7 +239,7 @@ fn registered_exe() -> Option<String> {
 fn msgbox(text: &str, ask: bool) -> bool {
     use windows::Win32::UI::WindowsAndMessaging::*;
     let style = if ask { MB_YESNO | MB_ICONQUESTION } else { MB_OK | MB_ICONINFORMATION };
-    let (t, c) = (windows::core::HSTRING::from(text), windows::core::HSTRING::from(tr("영상 자르기", "Video Trimmer")));
+    let (t, c) = (windows::core::HSTRING::from(text), windows::core::HSTRING::from("RightCut"));
     unsafe { MessageBoxW(None, &t, &c, style) == IDYES }
 }
 
@@ -704,7 +704,7 @@ impl App {
         ui.with_layout(egui::Layout::bottom_up(egui::Align::Center), |ui| {
             ui.spacing_mut().item_spacing.y = 8.0;
             ui.add_space(8.0);
-            ui.label(txt(format!("Video Trimmer v{}", env!("CARGO_PKG_VERSION")), 12.0, TEXT3));
+            ui.label(txt(format!("RightCut v{}", env!("CARGO_PKG_VERSION")), 12.0, TEXT3));
             let busy = self.job.is_some();
             let w = ui.available_width();
             let label = if busy { icon_label(I_CUT, tr("처리 중...", "Working..."), Color32::BLACK) } else { icon_label(I_CUT, tr("자르기 적용", "Apply trim"), Color32::BLACK) };
@@ -861,7 +861,7 @@ fn main() {
         },
         "--uninstall" => uninstall(),
         "--trim" if args.len() >= 4 => {
-            // headless: trimmer --trim IN START END [--accurate]
+            // headless: rightcut --trim IN START END [--accurate]
             let f = |i: usize| args[i].to_string_lossy().parse::<f64>().unwrap_or(-1.0);
             let acc = args.get(4).is_some_and(|s| s == "--accurate");
             match trim(Path::new(&args[1]), f(2), f(3), acc, false) {
@@ -881,7 +881,7 @@ fn main() {
                 renderer: eframe::Renderer::Glow, // wgpu surfaces on Windows are opaque-only
                 ..Default::default()
             };
-            let _ = eframe::run_native(tr("영상 자르기", "Video Trimmer"), opts, Box::new(move |cc| {
+            let _ = eframe::run_native("RightCut", opts, Box::new(move |cc| {
                 setup_style(&cc.egui_ctx);
                 let mica = apply_mica(cc);
                 Ok(Box::new(App::new(&cc.egui_ctx, path, mica)))

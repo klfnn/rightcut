@@ -1,6 +1,6 @@
 # Third-party notices
 
-Video Trimmer itself is MIT-licensed (see `LICENSE`). Release packages also contain:
+RightCut itself is MIT-licensed (see `LICENSE`). Release packages also contain:
 
 ## FFmpeg (ffmpeg.exe, ffprobe.exe, ffplay.exe and the av*/sw* DLLs)
 
@@ -10,13 +10,13 @@ Video Trimmer itself is MIT-licensed (see `LICENSE`). Release packages also cont
 - Source code: https://ffmpeg.org/download.html and https://git.ffmpeg.org/ffmpeg.git (tag matching the version above);
   build scripts: https://github.com/BtbN/FFmpeg-Builds.
 - FFmpeg is linked dynamically (separate DLLs/executables) and is not modified by this project.
-  You may replace these files with your own FFmpeg build; Video Trimmer uses whatever `ffmpeg.exe` sits next to `trimmer.exe`.
+  You may replace these files with your own FFmpeg build; RightCut uses whatever `ffmpeg.exe` sits next to `rightcut.exe`.
 - FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project.
 
 Precise-cut re-encoding uses Windows' built-in Media Foundation encoders (`h264_mf`, `aac_mf`) and,
 for `.webm`, libvpx (VP9, BSD) and libopus (BSD) — all included in the LGPL build above.
 
-## Rust crates compiled into trimmer.exe
+## Rust crates compiled into rightcut.exe
 
 - egui / eframe — MIT OR Apache-2.0 — https://github.com/emilk/egui
 - windows-rs — MIT OR Apache-2.0 — https://github.com/microsoft/windows-rs

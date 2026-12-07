@@ -1,4 +1,4 @@
-//! Win11 top-level context menu entry: an IExplorerCommand that launches trimmer.exe.
+//! Win11 top-level context menu entry: an IExplorerCommand that launches rightcut.exe.
 //! Loaded by the sparse package (AppxManifest.xml) through a COM surrogate (dllhost.exe).
 #![allow(non_snake_case)]
 
@@ -12,7 +12,7 @@ use windows::core::*;
 // must match AppxManifest.xml
 const CLSID: GUID = GUID::from_u128(0x090e18ea_35fc_4993_b271_ab7859577ac4);
 
-/// trimmer.exe sits next to this DLL (the package's install folder)
+/// rightcut.exe sits next to this DLL (the package's install folder)
 fn exe() -> String {
     use windows::Win32::System::LibraryLoader::*;
     let mut m = HMODULE::default();
@@ -22,7 +22,7 @@ fn exe() -> String {
         let _ = GetModuleHandleExW(flags, PCWSTR(exe as *const () as *const u16), &mut m);
         let n = GetModuleFileNameW(Some(m), &mut buf) as usize;
         let dll = std::path::PathBuf::from(String::from_utf16_lossy(&buf[..n]));
-        dll.with_file_name("trimmer.exe").to_string_lossy().into_owned()
+        dll.with_file_name("rightcut.exe").to_string_lossy().into_owned()
     }
 }
 

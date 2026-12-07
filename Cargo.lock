@@ -2684,6 +2684,24 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "19b30a45b0cd0bcca8037f3d0dc3421eaf95327a17cad11964fb8179b4fc4832"
 
 [[package]]
+name = "rightcut"
+version = "1.0.0"
+dependencies = [
+ "eframe",
+ "raw-window-handle",
+ "windows 0.101.0",
+ "winresource",
+]
+
+[[package]]
+name = "rightcut_menu"
+version = "1.0.0"
+dependencies = [
+ "windows 0.101.0",
+ "windows-core 0.101.0",
+]
+
+[[package]]
 name = "roxmltree"
 version = "0.21.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3278,24 +3296,6 @@ dependencies = [
  "memchr",
  "nom",
  "petgraph",
-]
-
-[[package]]
-name = "trimmer"
-version = "1.0.0"
-dependencies = [
- "eframe",
- "raw-window-handle",
- "windows 0.101.0",
- "winresource",
-]
-
-[[package]]
-name = "trimmer_menu"
-version = "1.0.0"
-dependencies = [
- "windows 0.101.0",
- "windows-core 0.101.0",
 ]
 
 [[package]]

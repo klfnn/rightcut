@@ -1,4 +1,4 @@
-﻿; Video Trimmer — per-user installer (no admin). Built by scripts\package.ps1:
+﻿; RightCut — per-user installer (no admin). Built by scripts\package.ps1:
 ;   ISCC /DAppVersion=x.y.z /DStageDir=<staged files> /DOutDir=<dist> installer\setup.iss
 #ifndef AppVersion
   #define AppVersion "0.0.0"
@@ -12,12 +12,12 @@
 
 [Setup]
 AppId={{7B0E3C2A-5D1F-4C8E-9A61-2F7D8C3B9E10}
-AppName=Video Trimmer
+AppName=RightCut
 AppVersion={#AppVersion}
-AppVerName=Video Trimmer {#AppVersion}
-AppPublisher=Video Trimmer contributors
+AppVerName=RightCut {#AppVersion}
+AppPublisher=RightCut contributors
 VersionInfoVersion={#AppVersion}
-DefaultDirName={localappdata}\Programs\VideoTrimmer
+DefaultDirName={localappdata}\Programs\RightCut
 DisableProgramGroupPage=yes
 DisableDirPage=auto
 PrivilegesRequired=lowest
@@ -25,10 +25,10 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
 OutputDir={#OutDir}
-OutputBaseFilename=VideoTrimmer-Setup-{#AppVersion}-x64
+OutputBaseFilename=RightCut-Setup-{#AppVersion}-x64
 SetupIconFile=..\assets\logo.ico
-UninstallDisplayIcon={app}\trimmer.exe
-UninstallDisplayName=Video Trimmer
+UninstallDisplayIcon={app}\rightcut.exe
+UninstallDisplayName=RightCut
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -51,8 +51,8 @@ Type: files; Name: "{app}\*.dll"
 Source: "{#StageDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 
 [Run]
-; registers the classic right-click entries pointing at {app}\trimmer.exe
-Filename: "{app}\trimmer.exe"; Parameters: "--install"; Flags: runhidden waituntilterminated
+; registers the classic right-click entries pointing at {app}\rightcut.exe
+Filename: "{app}\rightcut.exe"; Parameters: "--install"; Flags: runhidden waituntilterminated
 
 [UninstallRun]
-Filename: "{app}\trimmer.exe"; Parameters: "--uninstall"; Flags: runhidden waituntilterminated; RunOnceId: "RemoveMenu"
+Filename: "{app}\rightcut.exe"; Parameters: "--uninstall"; Flags: runhidden waituntilterminated; RunOnceId: "RemoveMenu"

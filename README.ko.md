@@ -1,17 +1,17 @@
 <p align="center"><img src="assets/logo256.png" width="96" alt=""></p>
 
-<h1 align="center">Video Trimmer</h1>
+<h1 align="center">RightCut</h1>
 
 <p align="center">영상 파일을 우클릭해서 바로 자르는 Windows 앱 · <a href="README.md">English</a></p>
 
-![Video Trimmer](docs/screenshot-ko.png)
+![RightCut](docs/screenshot-ko.png)
 
 ## 다운로드
 
 [**최신 릴리즈**](../../releases/latest) 페이지에서 내려받을 수 있습니다.
 
-- `VideoTrimmer-Setup-x.y.z-x64.exe`: 설치 파일입니다. 관리자 권한이 없어도 설치할 수 있습니다.
-- `VideoTrimmer-x.y.z-portable-x64.zip`: 압축을 풀고 `trimmer.exe`를 한 번 실행하면, 우클릭 메뉴에 항목을 등록할지 묻습니다.
+- `RightCut-Setup-x.y.z-x64.exe`: 설치 파일입니다. 관리자 권한이 없어도 설치할 수 있습니다.
+- `RightCut-x.y.z-portable-x64.zip`: 압축을 풀고 `rightcut.exe`를 한 번 실행하면, 우클릭 메뉴에 항목을 등록할지 묻습니다.
 
 FFmpeg가 함께 들어 있기 때문에 따로 설치해야 하는 프로그램은 없습니다. Windows 10 1809 이상의 x64 환경에서 동작합니다.
 
@@ -30,19 +30,19 @@ FFmpeg가 함께 들어 있기 때문에 따로 설치해야 하는 프로그램
 | 정밀 자르기 꺼짐 (기본값) | 다시 인코딩하지 않고 데이터를 복사하기 때문에 몇 초 만에 끝납니다. 다만 시작 지점이 가장 가까운 키프레임으로 맞춰집니다. |
 | 정밀 자르기 켜짐 | 다시 인코딩하여 정확한 프레임에서 자릅니다. 그 대신 시간이 더 걸립니다. |
 
-UI 언어는 Windows 언어 설정에 따라 한국어 또는 영어로 표시됩니다. 환경 변수 `TRIMMER_LANG=ko|en`을 지정하면 언어를 직접 정할 수도 있습니다.
+UI 언어는 Windows 언어 설정에 따라 한국어 또는 영어로 표시됩니다. 환경 변수 `RIGHTCUT_LANG=ko|en`을 지정하면 언어를 직접 정할 수도 있습니다.
 
 명령줄에서도 사용할 수 있습니다.
 
 ```powershell
-trimmer.exe --trim input.mp4 12.5 40 [--accurate]   # 12.5초부터 40초까지를 input_trim.mp4로 저장
-trimmer.exe --install                               # 우클릭 메뉴에 항목 등록
-trimmer.exe --uninstall                             # 우클릭 메뉴에서 항목 제거
+rightcut.exe --trim input.mp4 12.5 40 [--accurate]   # 12.5초부터 40초까지를 input_trim.mp4로 저장
+rightcut.exe --install                               # 우클릭 메뉴에 항목 등록
+rightcut.exe --uninstall                             # 우클릭 메뉴에서 항목 제거
 ```
 
 ## 제거
 
-설정 → 앱 → 설치된 앱에서 **Video Trimmer**를 제거합니다. 포터블 버전을 사용했다면 `trimmer.exe --uninstall`을 실행한 다음 폴더를 삭제하면 됩니다.
+설정 → 앱 → 설치된 앱에서 **RightCut**를 제거합니다. 포터블 버전을 사용했다면 `rightcut.exe --uninstall`을 실행한 다음 폴더를 삭제하면 됩니다.
 
 ## 빌드
 
@@ -52,7 +52,7 @@ trimmer.exe --uninstall                             # 우클릭 메뉴에서 항
 cargo build --release --workspace
 ```
 
-- `app/`: `trimmer.exe`입니다. egui로 만든 UI에 Fluent 스타일과 Mica 배경을 적용했습니다.
+- `app/`: `rightcut.exe`입니다. egui로 만든 UI에 Fluent 스타일과 Mica 배경을 적용했습니다.
 - `menu/`: Windows 11 기본 우클릭 메뉴에 항목을 추가하는 `IExplorerCommand` DLL입니다. 아직 코드 서명을 하지 않았기 때문에 릴리즈에는 포함하지 않았습니다.
 
 릴리즈 패키지를 만들려면 [Inno Setup 6](https://jrsoftware.org/isinfo.php)과 [FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds/releases)에서 배포하는 `win64-lgpl-shared` zip 파일이 필요합니다.

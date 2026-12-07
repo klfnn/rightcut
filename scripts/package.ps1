@@ -1,6 +1,6 @@
-﻿# Builds trimmer.exe and packs a release into dist\:
-#   VideoTrimmer-Setup-<ver>-x64.exe   per-user installer (Inno Setup)
-#   VideoTrimmer-<ver>-portable-x64.zip
+﻿# Builds rightcut.exe and packs a release into dist\:
+#   RightCut-Setup-<ver>-x64.exe   per-user installer (Inno Setup)
+#   RightCut-<ver>-portable-x64.zip
 #   SHA256SUMS.txt
 # Version comes from app\Cargo.toml. FFmpeg must be an LGPL "win64-lgpl-shared" build (checked below).
 param(
@@ -14,7 +14,7 @@ $ver = (Select-String '^version = "(.+)"' "$root\app\Cargo.toml").Matches[0].Gro
 if (-not $Iscc) { throw 'Inno Setup (ISCC.exe) not found' }
 
 $env:CARGO_TARGET_DIR = $TargetDir
-cargo build --release -p trimmer --manifest-path "$root\Cargo.toml"
+cargo build --release -p rightcut --manifest-path "$root\Cargo.toml"
 if ($LASTEXITCODE) { throw 'cargo build failed' }
 
 $dist = "$root\dist"; $stage = "$dist\stage"
@@ -35,16 +35,16 @@ foreach ($enc in 'h264_mf', 'aac_mf', 'libvpx-vp9', 'libopus') {
 }
 (& "$stage\ffmpeg.exe" -hide_banner -version | Select-Object -First 1) | Set-Content "$stage\FFMPEG_VERSION.txt"
 
-Copy-Item "$TargetDir\release\trimmer.exe", "$root\LICENSE", "$root\THIRD_PARTY_NOTICES.md" $stage
+Copy-Item "$TargetDir\release\rightcut.exe", "$root\LICENSE", "$root\THIRD_PARTY_NOTICES.md" $stage
 
 # self-check against the staged files only (no FFmpeg on PATH)
 $savedPath = $env:PATH
 try {
   $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
-  & "$root\scripts\test.ps1" -exe "$stage\trimmer.exe"
+  & "$root\scripts\test.ps1" -exe "$stage\rightcut.exe"
 } finally { $env:PATH = $savedPath }
 
-Compress-Archive "$stage\*" "$dist\VideoTrimmer-$ver-portable-x64.zip"
+Compress-Archive "$stage\*" "$dist\RightCut-$ver-portable-x64.zip"
 & $Iscc /Q "/DAppVersion=$ver" "/DStageDir=$stage" "/DOutDir=$dist" "$root\installer\setup.iss"
 if ($LASTEXITCODE) { throw 'ISCC failed' }
 

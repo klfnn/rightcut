@@ -68,4 +68,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $files = (Get-ChildItem dist -File).FullName   # pwsh does not glob for native commands
-          gh release create $env:GITHUB_REF_NAME --title "Video Trimmer $env:GITHUB_REF_NAME" --generate-notes --latest @files
+          gh release create $env:GITHUB_REF_NAME --title "RightCut $env:GITHUB_REF_NAME" --generate-notes --latest @files
