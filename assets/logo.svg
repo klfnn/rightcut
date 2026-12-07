@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- app timeline reduced to two marks: accent selection frame + playhead -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#202020"/>
+  <!-- selection frame: thick gripper sides, thin top/bottom -->
+  <path fill="#60CDFF" fill-rule="evenodd"
+        d="M76 84 H180 A16 16 0 0 1 196 100 V156 A16 16 0 0 1 180 172 H76 A16 16 0 0 1 60 156 V100 A16 16 0 0 1 76 84 Z
+           M86 96 H170 A4 4 0 0 1 174 100 V156 A4 4 0 0 1 170 160 H86 A4 4 0 0 1 82 156 V100 A4 4 0 0 1 86 96 Z"/>
+  <!-- playhead -->
+  <line x1="144" y1="76" x2="144" y2="188" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="144" cy="70" r="14" fill="#FFFFFF"/>
+</svg>
